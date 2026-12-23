@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.03 262);
+  --surface: oklch(0.975 0.006 262);
+  --muted: oklch(0.945 0.01 262);
+  --muted-foreground: oklch(0.45 0.028 262);
+  --border: oklch(0.9 0.012 262);
+  --input: oklch(0.9 0.012 262);
+  /* Единственный акцентный цвет страницы. */
+  --primary: oklch(0.43 0.155 265);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.82 0.06 265);
+  --accent: oklch(0.955 0.022 265);
+  --accent-foreground: oklch(0.34 0.13 265);
+  --ring: oklch(0.55 0.17 265);
+  /* Цвета статусов: только для статуса и всегда вместе с текстом. */
+  --deficit: oklch(0.48 0.18 27);
+  --deficit-soft: oklch(0.96 0.022 27);
+  --balance: oklch(0.45 0.11 152);
+  --balance-soft: oklch(0.96 0.03 152);
+  --surplus: oklch(0.48 0.1 70);
+  --surplus-soft: oklch(0.965 0.035 85);
+}
+
+@theme inline {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-deficit: var(--deficit);
+  --color-deficit-soft: var(--deficit-soft);
+  --color-balance: var(--balance);
+  --color-balance-soft: var(--balance-soft);
+  --color-surplus: var(--surplus);
+  --color-surplus-soft: var(--surplus-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
